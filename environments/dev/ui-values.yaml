@@ -1,0 +1,14 @@
+# Auto-managed image coordinates (updated by retail-store-sample-app CI)
+image:
+  repository: ghcr.io/retail-store-devsecops/retail-store-ui
+  tag: "1.6.3"
+  digest: ""
+
+replicaCount: 1
+
+app:
+  endpoints:
+    catalog: http://catalog.retail-store.svc.cluster.local:80
+    carts: http://cart.retail-store.svc.cluster.local:80
+    checkout: http://checkout.retail-store.svc.cluster.local:80
+    orders: http://orders.retail-store.svc.cluster.local:80

@@ -1,0 +1,14 @@
+# Auto-managed image coordinates (updated by retail-store-sample-app CI)
+image:
+  repository: ghcr.io/retail-store-devsecops/retail-store-orders
+  tag: "1.6.3"
+  digest: ""
+
+replicaCount: 1
+
+app:
+  persistence:
+    provider: postgres
+    database: orders
+  messaging:
+    provider: in-memory

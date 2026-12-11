@@ -1,0 +1,12 @@
+# Auto-managed image coordinates (updated by retail-store-sample-app CI)
+image:
+  repository: ghcr.io/retail-store-devsecops/retail-store-catalog
+  tag: "1.6.3"
+  digest: ""
+
+replicaCount: 1
+
+app:
+  persistence:
+    provider: mysql
+    database: catalog
