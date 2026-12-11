@@ -1,0 +1,14 @@
+# Helm & Kubernetes
+*.tgz
+Chart.lock
+kubeconfig*
+
+# Secrets (never commit raw secrets)
+*.secret.yaml
+.env
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+*.log
