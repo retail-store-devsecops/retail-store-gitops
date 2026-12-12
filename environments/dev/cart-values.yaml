@@ -1,11 +1,9 @@
 # Auto-managed image coordinates (updated by retail-store-sample-app CI)
 image:
   repository: ghcr.io/retail-store-devsecops/retail-store-cart
-  tag: "1.6.3"
-  digest: ""
-
+  tag: "sha-85bd4aa"
+  digest: "sha256:7ed40d2802e9e2a09ef9cc478698cd86c1fefea53047ac1948db6dbd609871d9"
 replicaCount: 1
-
 app:
   persistence:
     provider: in-memory

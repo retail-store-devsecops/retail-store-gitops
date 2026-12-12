@@ -1,11 +1,9 @@
 # Auto-managed image coordinates (updated by retail-store-sample-app CI)
 image:
   repository: ghcr.io/retail-store-devsecops/retail-store-checkout
-  tag: "1.6.3"
-  digest: ""
-
+  tag: "sha-85bd4aa"
+  digest: "sha256:fdf73e6b778a0210f3b6fe255e7dc52f233be7678a4bcf2cd6fc64bf53d6291d"
 replicaCount: 1
-
 app:
   persistence:
     provider: in-memory

@@ -1,11 +1,9 @@
 # Auto-managed image coordinates (updated by retail-store-sample-app CI)
 image:
   repository: ghcr.io/retail-store-devsecops/retail-store-ui
-  tag: "1.6.3"
-  digest: ""
-
+  tag: "sha-85bd4aa"
+  digest: "sha256:75ad698925fadab6accc34ad7d655fd3346b2c870e256a3b5e4f3951ec6be75a"
 replicaCount: 1
-
 app:
   endpoints:
     catalog: http://catalog.retail-store.svc.cluster.local:80
