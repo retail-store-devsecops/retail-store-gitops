@@ -7,7 +7,7 @@ replicaCount: 1
 app:
   endpoints:
     catalog: http://catalog.retail-store.svc.cluster.local:80
-    carts: http://cart.retail-store.svc.cluster.local:80
+    carts: http://cart-carts.retail-store.svc.cluster.local:80
     checkout: http://checkout.retail-store.svc.cluster.local:80
     orders: http://orders.retail-store.svc.cluster.local:80
 ingress:
