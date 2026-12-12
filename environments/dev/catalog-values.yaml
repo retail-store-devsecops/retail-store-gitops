@@ -7,6 +7,7 @@ replicaCount: 1
 app:
   persistence:
     provider: mysql
+    endpoint: "retail-store-dev-catalog-mysql.c9se8e248j5b.eu-west-1.rds.amazonaws.com:3306"
     database: catalog
     secret:
       create: false
