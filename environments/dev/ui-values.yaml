@@ -1,8 +1,8 @@
 # Auto-managed image coordinates (updated by retail-store-sample-app CI)
 image:
-  repository: ghcr.io/retail-store-devsecops/retail-store-ui
+  repository: 240797212774.dkr.ecr.eu-west-1.amazonaws.com/retail-store/ui
   tag: "sha-85bd4aa"
-  digest: "sha256:75ad698925fadab6accc34ad7d655fd3346b2c870e256a3b5e4f3951ec6be75a"
+  digest: "sha256:70c5bb38542a3c8f2ca3a8c03de37143b4bc1717566482ac790dadb524e880c6"
 replicaCount: 1
 app:
   endpoints:
@@ -10,7 +10,6 @@ app:
     carts: http://cart.retail-store.svc.cluster.local:80
     checkout: http://checkout.retail-store.svc.cluster.local:80
     orders: http://orders.retail-store.svc.cluster.local:80
-
 ingress:
   enabled: true
   className: alb

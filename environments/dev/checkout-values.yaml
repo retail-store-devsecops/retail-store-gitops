@@ -1,8 +1,8 @@
 # Auto-managed image coordinates (updated by retail-store-sample-app CI)
 image:
-  repository: ghcr.io/retail-store-devsecops/retail-store-checkout
+  repository: 240797212774.dkr.ecr.eu-west-1.amazonaws.com/retail-store/checkout
   tag: "sha-85bd4aa"
-  digest: "sha256:fdf73e6b778a0210f3b6fe255e7dc52f233be7678a4bcf2cd6fc64bf53d6291d"
+  digest: "sha256:80ace7785f34945d7fe15d2c16562e8acfc15976e93290c95da9cf1f828c86d3"
 replicaCount: 1
 app:
   persistence:

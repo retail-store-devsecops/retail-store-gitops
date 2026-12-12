@@ -1,8 +1,8 @@
 # Auto-managed image coordinates (updated by retail-store-sample-app CI)
 image:
-  repository: ghcr.io/retail-store-devsecops/retail-store-orders
+  repository: 240797212774.dkr.ecr.eu-west-1.amazonaws.com/retail-store/orders
   tag: "sha-85bd4aa"
-  digest: "sha256:58a3b98013d6bc6fc3d86f732c71299d48d3db83b428596c87822ebbe4ed8898"
+  digest: "sha256:e992802034decbc105ad2363bb433a086aefbb9a0e2058947652608ff6febb97"
 replicaCount: 1
 app:
   persistence:
