@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: retail-store-catalog
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: retail-store
+  source:
+    repoURL: https://github.com/retail-store-devsecops/retail-store-gitops.git
+    targetRevision: main
+    path: charts/catalog
+    helm:
+      releaseName: catalog
+      valueFiles:
+        - ../../environments/dev/catalog-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: retail-store
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+

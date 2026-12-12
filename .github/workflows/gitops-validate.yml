@@ -1,0 +1,60 @@
+name: GitOps Helm & Trivy K8s Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  validate-and-scan:
+    name: Helm Lint, Render & Trivy K8s Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Helm
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
+
+      - name: Lint & Render All Microservice Helm Charts (dev values)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rendered
+          for svc in ui catalog cart checkout orders; do
+            echo "=== Linting & rendering $svc ==="
+            helm lint "charts/$svc" -f "environments/dev/${svc}-values.yaml"
+            helm template "$svc" "charts/$svc" -n retail-store -f "environments/dev/${svc}-values.yaml" > "/tmp/rendered/${svc}.yaml"
+          done
+
+      - name: Trivy Kubernetes Misconfiguration Scan (SARIF)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: .
+          trivyignores: .trivyignore.yaml
+          format: sarif
+          output: trivy-gitops-results.sarif
+          severity: HIGH,CRITICAL
+
+      - name: Upload Trivy SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+        with:
+          sarif_file: trivy-gitops-results.sarif
+
+      - name: Trivy K8s Quality Gate (Block HIGH/CRITICAL Misconfigurations)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: .
+          trivyignores: .trivyignore.yaml
+          format: table
+          exit-code: "1"
+          severity: HIGH,CRITICAL
+

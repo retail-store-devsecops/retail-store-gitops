@@ -8,3 +8,6 @@ app:
   persistence:
     provider: mysql
     database: catalog
+    secret:
+      create: false
+      name: catalog-db

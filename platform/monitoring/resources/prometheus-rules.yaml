@@ -1,0 +1,49 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: retail-store-alerts
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: retail-store
+spec:
+  groups:
+    - name: retail-store.availability
+      rules:
+        - alert: RetailStoreHigh5xxErrorRate
+          expr: |
+            (
+              sum by (namespace, pod) (rate(http_server_requests_seconds_count{namespace="retail-store",status=~"5.."}[5m]))
+              /
+              clamp_min(sum by (namespace, pod) (rate(http_server_requests_seconds_count{namespace="retail-store"}[5m])), 0.001)
+            ) > 0.05
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "High HTTP 5xx error rate on {{ $labels.pod }}"
+            description: "More than 5% of HTTP requests to {{ $labels.pod }} in namespace {{ $labels.namespace }} are failing with 5xx."
+
+        - alert: RetailStoreCatalogHighErrorRate
+          expr: |
+            (
+              sum by (pod) (rate(gin_requests_total{namespace="retail-store",code=~"5.."}[5m]))
+              /
+              clamp_min(sum by (pod) (rate(gin_requests_total{namespace="retail-store"}[5m])), 0.001)
+            ) > 0.05
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Catalog Go service 5xx spike on {{ $labels.pod }}"
+            description: "Catalog service is returning > 5% HTTP 5xx errors over the last 5 minutes."
+
+        - alert: RetailStorePodCrashLooping
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="retail-store"}[10m]) > 2
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod {{ $labels.pod }} is restarting frequently"
+            description: "Container {{ $labels.container }} in {{ $labels.pod }} restarted more than 2 times in 10 minutes."
+

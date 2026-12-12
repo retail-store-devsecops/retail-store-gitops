@@ -8,5 +8,8 @@ app:
   persistence:
     provider: postgres
     database: orders
+    secret:
+      create: false
+      name: orders-db
   messaging:
     provider: in-memory

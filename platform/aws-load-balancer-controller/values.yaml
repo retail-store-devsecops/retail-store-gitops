@@ -1,0 +1,18 @@
+clusterName: retail-store-dev-eks
+region: eu-west-1
+
+replicaCount: 2
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller
+  annotations:
+    eks.amazonaws.com/role-arn: "arn:aws:iam::240797212774:role/retail-store-dev-eks-aws-lb-controller-irsa"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
