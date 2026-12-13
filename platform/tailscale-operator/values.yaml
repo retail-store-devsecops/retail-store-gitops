@@ -1,0 +1,10 @@
+# Tailscale Kubernetes Operator configuration
+# OAuth credentials are stored out-of-band in K8s Secret "operator-oauth" in namespace "tailscale"
+operatorConfig:
+  hostname: retail-store-eks-operator
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 128Mi

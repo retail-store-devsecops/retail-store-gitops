@@ -36,10 +36,6 @@ prometheus:
 grafana:
   enabled: true
   adminPassword: "admin"
-  grafana.ini:
-    server:
-      root_url: "%(protocol)s://%(domain)s/grafana"
-      serve_from_sub_path: true
   sidecar:
     dashboards:
       enabled: true
@@ -52,15 +48,15 @@ grafana:
       memory: 256Mi
     limits:
       memory: 512Mi
+  # Private Tailscale-only Ingress (https://grafana.<your-tailnet>.ts.net)
   ingress:
     enabled: true
-    ingressClassName: alb
-    annotations:
-      alb.ingress.kubernetes.io/scheme: internet-facing
-      alb.ingress.kubernetes.io/target-type: ip
-      alb.ingress.kubernetes.io/group.name: retail-store
-      alb.ingress.kubernetes.io/group.order: "10"
-      alb.ingress.kubernetes.io/healthcheck-path: /grafana/api/health
-    path: /grafana
+    ingressClassName: tailscale
+    hosts:
+      - grafana
+    tls:
+      - hosts:
+          - grafana
+    path: /
     pathType: Prefix
 
