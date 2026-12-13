@@ -2,7 +2,7 @@
 image:
   repository: 240797212774.dkr.ecr.eu-west-1.amazonaws.com/retail-store/cart
   tag: "sha-85bd4aa"
-  digest: "sha256:09873972bc4fba3d6c3d749ab9ddd69698d16184960b8c3a484350d430570d18"
+  digest: "sha256:6c5ee8c0a37261cfe1b658a5c971ea002156a5763f7132728993ee3be43e1b86"
 replicaCount: 1
 app:
   persistence:
